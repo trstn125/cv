@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tristan CLET — Data Analyst & Web3 Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-hover: #1a1a25;
+            --accent-primary: #00f5d4;
+            --accent-secondary: #7b61ff;
+            --accent-warm: #ff6b6b;
+            --text-primary: #f0f0f5;
+            --text-secondary: #8888a0;
+            --text-muted: #55556a;
+            --border-subtle: rgba(255,255,255,0.06);
+            --glow: 0 0 40px rgba(0, 245, 212, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 212, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--bg-dark), transparent);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--accent-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '//';
+            color: var(--text-muted);
+            margin-right: 4px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a:hover::before {
+            color: var(--accent-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero-text h1 .accent {
+            color: var(--accent-primary);
+            position: relative;
+        }
+
+        .hero-text h1 .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-primary);
+            opacity: 0.3;
+        }
+
+        .hero-tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px var(--accent-primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-dark);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--glow), 0 8px 32px rgba(0, 245, 212, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Hero visual - Terminal card */
+        .hero-visual {
+            position: relative;
+        }
+
+        .terminal-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            box-shadow: var(--glow);
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27ca40; }
+
+        .terminal-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+
+        .terminal-body {
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .terminal-line {
+            margin-bottom: 12px;
+            opacity: 0;
+            animation: typeIn 0.5s forwards;
+        }
+
+        .terminal-line:nth-child(1) { animation-delay: 0.2s; }
+        .terminal-line:nth-child(2) { animation-delay: 0.4s; }
+        .terminal-line:nth-child(3) { animation-delay: 0.6s; }
+        .terminal-line:nth-child(4) { animation-delay: 0.8s; }
+        .terminal-line:nth-child(5) { animation-delay: 1s; }
+        .terminal-line:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes typeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .terminal-prompt {
+            color: var(--accent-primary);
+        }
+
+        .terminal-command {
+            color: var(--text-primary);
+        }
+
+        .terminal-output {
+            color: var(--text-secondary);
+            padding-left: 20px;
+        }
+
+        .terminal-value {
+            color: var(--accent-secondary);
+        }
+
+        /* Section styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--accent-primary);
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* Experience Section */
+        .experience-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .experience-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .experience-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 245, 212, 0.2);
+            transform: translateX(8px);
+        }
+
+        .experience-card:hover::before {
+            opacity: 1;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .experience-company {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .experience-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            background: rgba(0, 245, 212, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .experience-role {
+            font-size: 1rem;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+        }
+
+        .experience-location {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .experience-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .experience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            background: rgba(123, 97, 255, 0.1);
+            color: var(--accent-secondary);
+            border-radius: 4px;
+            border: 1px solid rgba(123, 97, 255, 0.2);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-primary);
+            box-shadow: var(--glow);
+        }
+
+        .skill-category-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skill-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .skill-item:hover {
+            background: rgba(0, 245, 212, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .education-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .education-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+        }
+
+        .education-degree {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .education-school {
+            font-size: 1rem;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+        }
+
+        .education-location {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .gpa-badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--accent-primary);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 245, 212, 0.2);
+        }
+
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .achievement-card:hover::before {
+            opacity: 1;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+        }
+
+        .achievement-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+
+        .achievement-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(to bottom, transparent, rgba(0, 245, 212, 0.02));
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 14px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Web3 floating elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-block {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+            border-radius: 8px;
+            animation: float 20s infinite linear;
+            opacity: 0.3;
+        }
+
+        .floating-block:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-block:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+            width: 40px;
+            height: 40px;
+        }
+
+        .floating-block:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -10s;
+            width: 30px;
+            height: 30px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(20px) rotate(-5deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="noise-overlay"></div>
+    <div class="floating-elements">
+        <div class="floating-block"></div>
+        <div class="floating-block"></div>
+        <div class="floating-block"></div>
+    </div>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">TC<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#experience">experience</a></li>
+                <li><a href="#skills">skills</a></li>
+                <li><a href="#education">education</a></li>
+                <li><a href="#contact">contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>I build with <span class="accent">data</span> & believe in <span class="accent">web3</span></h1>
+                    <p class="hero-tagline">
+                        <span class="status-dot"></span>
+                        Data Analyst • Web3 Enthusiast • Builder
+                    </p>
+                    <p class="hero-description">
+                        From fraud detection algorithms to blockchain communities, I use data to solve complex problems. 
+                        Currently exploring new opportunities in Geneva 🇨🇭
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">Let's talk →</a>
+                        <a href="#experience" class="btn btn-secondary">See my work</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="terminal-card">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">tristan.profile</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">→</span>
+                                <span class="terminal-command"> whoami</span>
+                            </div>
+                            <div class="terminal-line terminal-output">
+                                <span class="terminal-value">Tristan CLET</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">→</span>
+                                <span class="terminal-command"> location</span>
+                            </div>
+                            <div class="terminal-line terminal-output">
+                                Geneva, Switzerland 🇨🇭
+                            </div>
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">→</span>
+                                <span class="terminal-command"> interests</span>
+                            </div>
+                            <div class="terminal-line terminal-output">
+                                ["web3", "data science", "ML", "blockchain"]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">01 — Experience</p>
+                <h2 class="section-title">Where I've Built Things</h2>
+            </div>
+            <div class="experience-grid">
+                <div class="experience-card fade-in">
+                    <div class="experience-header">
+                        <span class="experience-company">Indosuez Wealth Management</span>
+                        <span class="experience-date">03/2023 → Present</span>
+                    </div>
+                    <p class="experience-role">Data Analyst — Internal Audit</p>
+                    <p class="experience-location">📍 Geneva • Switzerland, Singapore, Hong Kong, UAE</p>
+                    <p class="experience-description">
+                        Conducting global investigations using ML models for fraud and anomaly detection. 
+                        Built Power BI dashboards for audit teams and consolidated data across multiple international entities.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Fraud Detection</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">KYC</span>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in">
+                    <div class="experience-header">
+                        <span class="experience-company">Onepoint</span>
+                        <span class="experience-date">09/2021 → 02/2023</span>
+                    </div>
+                    <p class="experience-role">Associate — Digital Transformation</p>
+                    <p class="experience-location">📍 Paris, France</p>
+                    <p class="experience-description">
+                        Led data strategy projects for French banks, using GeoIntelligence analysis 
+                        to optimize branch networks. Built dashboards and reports for network optimization.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Data Strategy</span>
+                        <span class="tag">GeoIntelligence</span>
+                        <span class="tag">Banking</span>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in">
+                    <div class="experience-header">
+                        <span class="experience-company">Selency</span>
+                        <span class="experience-date">01/2020 → 07/2020</span>
+                    </div>
+                    <p class="experience-role">Data Analyst — Internship</p>
+                    <p class="experience-location">📍 Paris, France</p>
+                    <p class="experience-description">
+                        Built automated reports and dashboards for France's leading vintage furniture platform. 
+                        Developed an AI in Python to automate shipper attribution for new orders — my 6-month thesis project.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">R</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag">AI/ML</span>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in">
+                    <div class="experience-header">
+                        <span class="experience-company">DataLion GmbH</span>
+                        <span class="experience-date">05/2019 → 08/2019</span>
+                    </div>
+                    <p class="experience-role">Data Consultant — Internship</p>
+                    <p class="experience-location">📍 Munich, Germany</p>
+                    <p class="experience-description">
+                        Produced insights and conducted sector-specific research at this dashboarding startup. 
+                        Led expansion efforts into the French market — sales prep, pitching, and investor support.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Data Analytics</span>
+                        <span class="tag">Business Development</span>
+                        <span class="tag">Startup</span>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in">
+                    <div class="experience-header">
+                        <span class="experience-company">Crédit Agricole CIB</span>
+                        <span class="experience-date">06/2018 → 08/2018</span>
+                    </div>
+                    <p class="experience-role">Blockchain Consultant</p>
+                    <p class="experience-location">📍 Paris, France</p>
+                    <p class="experience-description">
+                        Animated blockchain community within the bank. Worked with the Lab on private blockchain 
+                        implementation (SETL) and coordinated meet-ups with clients and partners.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Blockchain</span>
+                        <span class="tag">SETL</span>
+                        <span class="tag">Web3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">02 — Skills</p>
+                <h2 class="section-title">My Tech Stack</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">
+                        <span class="skill-icon">🐍</span>
+                        Languages & Analysis
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">SQL</span>
+                        <span class="skill-item">R</span>
+                        <span class="skill-item">NoSQL</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">
+                        <span class="skill-icon">📊</span>
+                        Visualization
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Power BI</span>
+                        <span class="skill-item">Tableau</span>
+                        <span class="skill-item">Data Studio</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">
+                        <span class="skill-icon">☁️</span>
+                        Cloud & Backend
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Azure</span>
+                        <span class="skill-item">GCP</span>
+                        <span class="skill-item">AWS</span>
+                        <span class="skill-item">BigQuery</span>
+                        <span class="skill-item">Firebase</span>
+                        <span class="skill-item">Supabase</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">
+                        <span class="skill-icon">🌐</span>
+                        Languages Spoken
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-item">French (Native)</span>
+                        <span class="skill-item">English (C2)</span>
+                        <span class="skill-item">Spanish (B2)</span>
+                        <span class="skill-item">German (Learning)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">03 — Education</p>
+                <h2 class="section-title">Where I Studied</h2>
+            </div>
+            <div class="education-grid">
+                <div class="education-card fade-in">
+                    <span class="gpa-badge">GPA 3.8/4</span>
+                    <p class="education-year">2020 — 2021</p>
+                    <h3 class="education-degree">MSc Big Data & Business Analytics</h3>
+                    <p class="education-school">ESCP Business School</p>
+                    <p class="education-location">📍 Paris & Berlin</p>
+                </div>
+                <div class="education-card fade-in">
+                    <span class="gpa-badge">GPA 3.6/4</span>
+                    <p class="education-year">2016 — 2020</p>
+                    <h3 class="education-degree">Bachelor in Business Administration</h3>
+                    <p class="education-school">EDHEC Business School + NCU Taiwan</p>
+                    <p class="education-location">📍 Nice, France & Taipei</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">04 — Fun Facts</p>
+                <h2 class="section-title">Beyond the Resume</h2>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-card fade-in">
+                    <div class="achievement-number">11</div>
+                    <p class="achievement-label">Age when I became Chess Vice-Champion (Regional)</p>
+                </div>
+                <div class="achievement-card fade-in">
+                    <div class="achievement-number">200k+</div>
+                    <p class="achievement-label">EUR turnover from company founded at 17</p>
+                </div>
+                <div class="achievement-card fade-in">
+                    <div class="achievement-number">19</div>
+                    <p class="achievement-label">Age when I self-taught French Baccalauréat</p>
+                </div>
+                <div class="achievement-card fade-in">
+                    <div class="achievement-number">21</div>
+                    <p class="achievement-label">Age when I started delivering conferences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-content fade-in">
+                <h2 class="contact-title">Let's Build Together</h2>
+                <p class="contact-description">
+                    Always interested in new opportunities, Web3 projects, or just geeking out about data and blockchain tech.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:tristanclet@me.com" class="contact-link">
+                        <span class="contact-icon">✉️</span>
+                        tristanclet@me.com
+                    </a>
+                    <a href="tel:+41774333593" class="contact-link">
+                        <span class="contact-icon">📱</span>
+                        +41 77 433 35 93
+                    </a>
+                    <a href="https://linkedin.com/in/" class="contact-link">
+                        <span class="contact-icon">💼</span>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 Tristan CLET — Built with passion ⚡</p>
+                <div class="footer-links">
+                    <a href="#">Geneva, Switzerland</a>
+                    <a href="#">Permit B Holder</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for floating blocks
+        document.addEventListener('mousemove', (e) => {
+            const blocks = document.querySelectorAll('.floating-block');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            blocks.forEach((block, i) => {
+                const speed = (i + 1) * 20;
+                block.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
