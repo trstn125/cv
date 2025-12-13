@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tristan@gatito.sh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --bg-code: #f5f5f4;
+            --text: #1c1917;
+            --text-secondary: #57534e;
+            --text-muted: #a8a29e;
+            --accent: #16a34a;
+            --accent-secondary: #2563eb;
+            --border: #e7e5e4;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0c0a09;
+                --bg-code: #1c1917;
+                --text: #fafaf9;
+                --text-secondary: #a8a29e;
+                --text-muted: #78716c;
+                --accent: #22c55e;
+                --accent-secondary: #3b82f6;
+                --border: #292524;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 48px 0 32px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .prompt {
+            color: var(--accent);
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        nav {
+            margin-top: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::before {
+            content: '[';
+            color: var(--text-muted);
+        }
+
+        .nav-links a::after {
+            content: ']';
+            color: var(--text-muted);
+        }
+
+        /* ASCII Art */
+        .ascii-art {
+            color: var(--accent);
+            font-size: 10px;
+            line-height: 1.2;
+            margin: 32px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 48px 0;
+        }
+
+        .hero h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-meta {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .hero-meta span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 32px;
+        }
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-link {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .hero-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Section */
+        section {
+            padding: 40px 0;
+            border-top: 1px dashed var(--border);
+        }
+
+        .section-header {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-header::before {
+            content: '#';
+            color: var(--accent);
+        }
+
+        /* Code block style */
+        .code-block {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+        }
+
+        .code-header {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        /* Experience */
+        .exp-item {
+            margin-bottom: 32px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .exp-date {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .exp-role {
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+        }
+
+        .exp-description {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .exp-tags {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 2px 6px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+        }
+
+        /* Skills as tree */
+        .tree {
+            font-size: 13px;
+        }
+
+        .tree-item {
+            margin-bottom: 4px;
+        }
+
+        .tree-branch {
+            color: var(--text-muted);
+        }
+
+        .tree-label {
+            color: var(--accent);
+        }
+
+        .tree-value {
+            color: var(--text-secondary);
+        }
+
+        /* Education */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .edu-item {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 16px;
+        }
+
+        .edu-year {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .edu-degree {
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .edu-school {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .edu-gpa {
+            color: var(--accent);
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* Stats as table */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stats-table td {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .stats-table td:first-child {
+            color: var(--text-muted);
+            width: 50%;
+        }
+
+        .stats-table td:last-child {
+            color: var(--accent);
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Web3 */
+        .chains {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chain {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 4px 8px;
+            border: 1px dashed var(--border);
+            border-radius: 2px;
+        }
+
+        .chain.l1 {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .chain.l2 {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px dashed var(--border);
+        }
+
+        .footer-ascii {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-bottom: 24px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .contact-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .contact-item:hover {
+            color: var(--accent);
+        }
+
+        .contact-label {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .wallets {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .wallet {
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .wallet:hover {
+            color: var(--accent);
+        }
+
+        .wallet.copied {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .ascii-art {
+                font-size: 7px;
+            }
+
+            .edu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .wallets {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div>
+                <span class="prompt">tristan@gatito.sh</span>:<span class="text-muted">~</span>$ <span class="cursor">▊</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#experience">experience</a></li>
+                    <li><a href="#skills">skills</a></li>
+                    <li><a href="#education">education</a></li>
+                    <li><a href="#contact">contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <pre class="ascii-art">
+   __ _  __ _| |_(_) |_ ___   ___| |__  
+  / _` |/ _` | __| | __/ _ \ / __| '_ \ 
+ | (_| | (_| | |_| | || (_) |\__ \ | | |
+  \__, |\__,_|\__|_|\__\___(_)___/_| |_|
+  |___/                                 
+            </pre>
+        </div>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Hey, I'm Tristan 👋</h1>
+                <p class="hero-meta">
+                    <span>data_analyst</span> · <span>web3_native</span> · <span>since_2015</span>
+                </p>
+                <p class="hero-description">
+                    I turn messy data into clear insights. 5+ years building dashboards, ML models, and analytics systems in banking & consulting. Believer that DeFi will reshape finance. Currently based in Geneva 🇨🇭
+                </p>
+                <div class="hero-links">
+                    <a href="mailto:tristan@gatito.sh" class="hero-link">tristan@gatito.sh</a>
+                    <a href="https://t.me/gatitonegro7" class="hero-link" target="_blank">@gatitonegro7</a>
+                    <a href="https://linkedin.com/in/" class="hero-link" target="_blank">linkedin</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="container">
+                <h2 class="section-header">experience</h2>
+
+                <div class="exp-item fade-in">
+                    <div class="exp-header">
+                        <span class="exp-company">🏦 Indosuez Wealth Management</span>
+                        <span class="exp-date">2023 → present</span>
+                    </div>
+                    <p class="exp-role">Data Analyst · Internal Audit · Geneva</p>
+                    <p class="exp-description">
+                        ML models for fraud detection & KYC anomaly analysis. Built dashboards used across CH, SG, HK, UAE. Data governance across international entities.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="tag">python</span>
+                        <span class="tag">ml</span>
+                        <span class="tag">power-bi</span>
+                        <span class="tag">fraud-detection</span>
+                    </div>
+                </div>
+
+                <div class="exp-item fade-in">
+                    <div class="exp-header">
+                        <span class="exp-company">🚀 Onepoint</span>
+                        <span class="exp-date">2021 → 2023</span>
+                    </div>
+                    <p class="exp-role">Associate · Digital Transformation · Paris</p>
+                    <p class="exp-description">
+                        Data strategy for major French banks. GeoIntelligence analysis to optimize branch networks — where to open, relocate, or close.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="tag">data-strategy</span>
+                        <span class="tag">geo-intelligence</span>
+                        <span class="tag">banking</span>
+                    </div>
+                </div>
+
+                <div class="exp-item fade-in">
+                    <div class="exp-header">
+                        <span class="exp-company">🪑 Selency</span>
+                        <span class="exp-date">2020</span>
+                    </div>
+                    <p class="exp-role">Data Analyst · Internship · Paris</p>
+                    <p class="exp-description">
+                        Automated reports & KPI dashboards. Thesis: AI model to automate shipper attribution for orders.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="tag">python</span>
+                        <span class="tag">sql</span>
+                        <span class="tag">ai/ml</span>
+                    </div>
+                </div>
+
+                <div class="exp-item fade-in">
+                    <div class="exp-header">
+                        <span class="exp-company">🦁 DataLion GmbH</span>
+                        <span class="exp-date">2019</span>
+                    </div>
+                    <p class="exp-role">Data Consultant · Internship · Munich</p>
+                    <p class="exp-description">
+                        Insights at dashboarding startup. Led French market expansion — sales, investor pitches, partner support.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="tag">analytics</span>
+                        <span class="tag">biz-dev</span>
+                        <span class="tag">startup</span>
+                    </div>
+                </div>
+
+                <div class="exp-item fade-in">
+                    <div class="exp-header">
+                        <span class="exp-company">⛓️ Crédit Agricole CIB</span>
+                        <span class="exp-date">2018</span>
+                    </div>
+                    <p class="exp-role">Blockchain Consultant · Internship · Paris</p>
+                    <p class="exp-description">
+                        First pro blockchain gig. Animated bank's blockchain community, worked on SETL private blockchain, coordinated client meet-ups.
+                    </p>
+                    <div class="exp-tags">
+                        <span class="tag">blockchain</span>
+                        <span class="tag">setl</span>
+                        <span class="tag">enterprise-dlt</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-header">skills</h2>
+                <div class="code-block fade-in">
+                    <div class="code-header">// tech_stack.config</div>
+                    <div class="tree">
+                        <div class="tree-item"><span class="tree-branch">├──</span> <span class="tree-label">data:</span> <span class="tree-value">python, sql, r, nosql, bigquery</span></div>
+                        <div class="tree-item"><span class="tree-branch">├──</span> <span class="tree-label">viz:</span> <span class="tree-value">power_bi, tableau, data_studio</span></div>
+                        <div class="tree-item"><span class="tree-branch">├──</span> <span class="tree-label">cloud:</span> <span class="tree-value">gcp, azure, aws, firebase, supabase</span></div>
+                        <div class="tree-item"><span class="tree-branch">└──</span> <span class="tree-label">lang:</span> <span class="tree-value">french (native), english (c2), spanish (b2), german (a2)</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="container">
+                <h2 class="section-header">education</h2>
+                <div class="edu-grid">
+                    <div class="edu-item fade-in">
+                        <p class="edu-year">2020 — 2021</p>
+                        <p class="edu-degree">MSc Big Data & Business Analytics</p>
+                        <p class="edu-school">ESCP Business School · Paris & Berlin</p>
+                        <p class="edu-gpa">GPA 3.8/4</p>
+                    </div>
+                    <div class="edu-item fade-in">
+                        <p class="edu-year">2016 — 2020</p>
+                        <p class="edu-degree">Bachelor Business Administration</p>
+                        <p class="edu-school">EDHEC + NCU Taiwan · Nice & Taipei</p>
+                        <p class="edu-gpa">GPA 3.6/4</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="highlights">
+            <div class="container">
+                <h2 class="section-header">fun_facts</h2>
+                <div class="code-block fade-in">
+                    <table class="stats-table">
+                        <tr>
+                            <td>chess_champion</td>
+                            <td>11</td>
+                        </tr>
+                        <tr>
+                            <td>first_company</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>first_use_of_btc</td>
+                            <td>17</td>
+                        </tr>
+                        <tr>
+                            <td>first_conference</td>
+                            <td>22</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="web3">
+            <div class="container">
+                <h2 class="section-header">web3_knowledge</h2>
+                <div class="fade-in">
+                    <div class="chains">
+                        <span class="chain l1">ethereum</span>
+                        <span class="chain l1">solana</span>
+                        <span class="chain l2">arbitrum</span>
+                        <span class="chain l2">base</span>
+                        <span class="chain l2">optimism</span>
+                        <span class="chain l2">polygon</span>
+                        <span class="chain">avalanche</span>
+                        <span class="chain">defi</span>
+                        <span class="chain">nfts</span>
+                        <span class="chain">daos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <pre class="footer-ascii">/* -------- let's connect -------- */</pre>
+            
+            <div class="contact-grid">
+                <a href="mailto:tristan@gatito.sh" class="contact-item">
+                    <p class="contact-label">// email</p>
+                    <p>tristan@gatito.sh</p>
+                </a>
+                <a href="https://t.me/gatitonegro7" class="contact-item" target="_blank">
+                    <p class="contact-label">// telegram</p>
+                    <p>@gatitonegro7</p>
+                </a>
+                <a href="https://linkedin.com/in/" class="contact-item" target="_blank">
+                    <p class="contact-label">// linkedin</p>
+                    <p>linkedin.com/in/tristan</p>
+                </a>
+                <a href="https://gatito.sh" class="contact-item">
+                    <p class="contact-label">// website</p>
+                    <p>gatito.sh</p>
+                </a>
+            </div>
+
+            <div class="wallets">
+                <span class="wallet" onclick="copyWallet('gatonegro7.eth', this)">gatonegro7.eth ↗</span>
+                <span class="wallet" onclick="copyWallet('gatonegro7.sol', this)">gatonegro7.sol ↗</span>
+            </div>
+
+            <p class="copyright">© 2025 tristan clet · geneva, switzerland · built with 🐱</p>
+        </div>
+    </footer>
+
+    <script>
+        // Copy wallet
+        function copyWallet(address, el) {
+            navigator.clipboard.writeText(address);
+            el.classList.add('copied');
+            const original = el.textContent;
+            el.textContent = 'copied!';
+            setTimeout(() => {
+                el.classList.remove('copied');
+                el.textContent = original;
+            }, 1500);
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Typing effect for cursor
+        const commands = ['cat readme.md', 'ls -la', './hire_me.sh', 'echo "hello world"'];
+        let cmdIndex = 0;
+    </script>
+</body>
+</html>
