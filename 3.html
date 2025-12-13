@@ -22,7 +22,7 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            :root {
+            :root:not(.light) {
                 --bg: #09090b;
                 --bg-card: #18181b;
                 --bg-code: #1f1f23;
@@ -34,6 +34,19 @@
                 --border: #27272a;
                 --border-dashed: #3f3f46;
             }
+        }
+
+        :root.dark {
+            --bg: #09090b;
+            --bg-card: #18181b;
+            --bg-code: #1f1f23;
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #34d399;
+            --accent-blue: #60a5fa;
+            --border: #27272a;
+            --border-dashed: #3f3f46;
         }
 
         * {
@@ -71,14 +84,42 @@
 
         /* Header */
         header {
-            padding: 48px 0 0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 250, 250, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        header.scrolled {
+            border-bottom-color: var(--border);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not(.light) header {
+                background: rgba(9, 9, 11, 0.8);
+            }
+            :root:not(.light) header.scrolled {
+                box-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        :root.dark header {
+            background: rgba(9, 9, 11, 0.8);
+        }
+        :root.dark header.scrolled {
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
         }
 
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 32px;
         }
 
         .logo {
@@ -103,6 +144,7 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
             color: var(--text-muted);
+            margin-bottom: 24px;
         }
 
         .terminal-prompt .green {
@@ -123,6 +165,12 @@
             display: flex;
             gap: 20px;
             list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            display: flex;
+            align-items: center;
         }
 
         .nav-links a {
@@ -130,15 +178,172 @@
             color: var(--text-secondary);
             text-decoration: none;
             transition: color 0.2s;
+            position: relative;
+            padding-bottom: 4px;
+            line-height: 1;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
         }
 
         .nav-links a:hover {
             color: var(--accent);
         }
 
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-links .cv-link {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .nav-links .cv-link::after {
+            display: none;
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            background: var(--bg-code);
+        }
+
+        /* Language dropdown */
+        .lang-dropdown {
+            position: relative;
+        }
+
+        .lang-current {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            line-height: 1;
+        }
+
+        .lang-current:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .lang-current::after {
+            content: '▾';
+            font-size: 0.65rem;
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px;
+            display: none;
+            flex-direction: column;
+            min-width: 100px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .lang-dropdown.open .lang-menu {
+            display: flex;
+        }
+
+        .lang-option {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: left;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .lang-option:hover {
+            background: var(--bg-code);
+            color: var(--accent);
+        }
+
+        .lang-option.active {
+            color: var(--accent);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
         /* Hero */
         .hero {
-            padding: 48px 0 64px;
+            padding: 32px 0 64px;
             border-bottom: 1px dashed var(--border-dashed);
         }
 
@@ -204,6 +409,7 @@
         /* Sections */
         section {
             padding: 48px 0;
+            scroll-margin-top: 80px;
         }
 
         .section-title {
@@ -255,6 +461,27 @@
             font-size: 1.1rem;
         }
 
+        .exp-content h3 a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .exp-content h3 a:hover {
+            color: var(--accent);
+        }
+
+        .exp-link {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .exp-link:hover {
+            color: var(--accent);
+        }
+
         .exp-role {
             font-size: 0.9rem;
             color: var(--accent-blue);
@@ -283,6 +510,12 @@
             border-radius: 3px;
         }
 
+        .tag.ref {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border: 1px dashed var(--accent-blue);
+        }
+
         /* Skills - Code block style */
         .skills-block {
             background: var(--bg-code);
@@ -291,6 +524,12 @@
             padding: 20px 24px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .skills-block:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         .skills-header {
@@ -333,6 +572,13 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .edu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
         }
 
         .edu-year {
@@ -373,6 +619,13 @@
             border-radius: 8px;
             padding: 16px;
             text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
         }
 
         .highlight-value {
@@ -403,6 +656,13 @@
             background: var(--bg-code);
             color: var(--text-muted);
             border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+
+        .chain:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .chain.l1 {
@@ -558,42 +818,55 @@
                     <span class="logo-text">gatito.sh</span>
                 </a>
                 <ul class="nav-links">
-                    <li><a href="#experience">experience</a></li>
-                    <li><a href="#skills">skills</a></li>
-                    <li><a href="#education">education</a></li>
+                    <li><a href="#experience" data-i18n="nav.experience">experience</a></li>
+                    <li><a href="#skills" data-i18n="nav.skills">skills</a></li>
+                    <li><a href="#education" data-i18n="nav.education">education</a></li>
+                    <li><a href="Tristan CLET - CV.pdf" download class="cv-link">📄 cv</a></li>
+                    <li class="lang-dropdown">
+                        <button class="lang-current" id="langToggle">EN</button>
+                        <div class="lang-menu">
+                            <button class="lang-option active" data-lang="en">🇬🇧 English</button>
+                            <button class="lang-option" data-lang="fr">🇫🇷 Français</button>
+                            <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                            <button class="lang-option" data-lang="es">🇪🇸 Español</button>
+                        </div>
+                    </li>
+                    <li><button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button></li>
                 </ul>
-            </div>
-            <div class="terminal-prompt">
-                <span class="green">tristan@gatito</span>:<span>~</span>$ cat readme.md <span class="cursor">▊</span>
             </div>
         </div>
     </header>
 
     <section class="hero">
         <div class="container">
-            <div class="hero-badge">web3 native since 2015</div>
-            <h1>Hey, I'm Tristan 👋</h1>
-            <p class="hero-intro">
+            <div class="terminal-prompt">
+                <span class="green">tristan@gatito</span>:<span>~</span>$ <span class="typing-text"></span><span class="cursor">▊</span>
+            </div>
+            <div class="hero-badge" data-i18n="hero.badge">web3 native since 2015</div>
+            <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
+            <p class="hero-intro" data-i18n="hero.intro">
                 Data Analyst turning messy data into clear insights ✨ 5+ years in banking & consulting across Switzerland, France, and Germany. I believe DeFi is the future of finance 🚀
             </p>
             <div class="hero-links">
                 <a href="mailto:tristan@gatito.sh" class="hero-link">✉️ tristan@gatito.sh</a>
-                <a href="https://t.me/gatitonegro7" class="hero-link" target="_blank">✈️ @gatitonegro7</a>
+                <a href="https://t.me/gatitonegro7" class="hero-link" target="_blank">💬 @gatitonegro7</a>
                 <a href="https://linkedin.com/in/" class="hero-link" target="_blank">💼 linkedin</a>
+                <a href="https://github.com/gatitonegro7" class="hero-link" target="_blank">🐙 github</a>
+                <a href="https://x.com/gatitonegro7" class="hero-link" target="_blank">𝕏 twitter</a>
             </div>
         </div>
     </section>
 
     <section id="experience">
         <div class="container">
-            <h2 class="section-title"><span class="icon">💼</span> experience</h2>
+            <h2 class="section-title"><span class="icon">💼</span> <span data-i18n="nav.experience">experience</span></h2>
             <div class="experience-list">
                 <div class="exp-item fade-in">
                     <div class="exp-date">2023 → now</div>
                     <div class="exp-content">
-                        <h3><span class="emoji">🏦</span> Indosuez Wealth Management</h3>
-                        <p class="exp-role">Data Analyst · Internal Audit · Geneva</p>
-                        <p class="exp-description">
+                        <h3><span class="emoji">🏦</span> <a href="https://www.ca-indosuez.com/" target="_blank">Indosuez Wealth Management</a> <a href="https://www.ca-indosuez.com/" target="_blank" class="exp-link">↗</a></h3>
+                        <p class="exp-role"><span data-i18n="exp.indosuez.role">Data Analyst · Internal Audit</span> · Geneva 🇨🇭</p>
+                        <p class="exp-description" data-i18n="exp.indosuez.desc">
                             Building ML models for fraud detection & KYC anomaly analysis. Designed dashboards used across Switzerland, Singapore, Hong Kong, and UAE.
                         </p>
                         <div class="exp-tags">
@@ -608,15 +881,16 @@
                 <div class="exp-item fade-in">
                     <div class="exp-date">2021 → 2023</div>
                     <div class="exp-content">
-                        <h3><span class="emoji">🚀</span> Onepoint</h3>
-                        <p class="exp-role">Associate · Digital Transformation · Paris</p>
-                        <p class="exp-description">
+                        <h3><span class="emoji">🚀</span> <a href="https://www.groupeonepoint.com/" target="_blank">Onepoint</a> <a href="https://www.groupeonepoint.com/" target="_blank" class="exp-link">↗</a></h3>
+                        <p class="exp-role"><span data-i18n="exp.onepoint.role">Associate · Digital Transformation</span> · Paris 🇫🇷</p>
+                        <p class="exp-description" data-i18n="exp.onepoint.desc">
                             Led data strategy for major French banks. GeoIntelligence analysis to optimize branch networks — where to open, relocate, or close.
                         </p>
                         <div class="exp-tags">
                             <span class="tag">data-strategy</span>
                             <span class="tag">geo-intelligence</span>
                             <span class="tag">banking</span>
+                            <span class="tag ref" data-i18n="exp.reference">📄 reference available</span>
                         </div>
                     </div>
                 </div>
@@ -624,15 +898,16 @@
                 <div class="exp-item fade-in">
                     <div class="exp-date">2020</div>
                     <div class="exp-content">
-                        <h3><span class="emoji">🪑</span> Selency</h3>
-                        <p class="exp-role">Data Analyst · Internship · Paris</p>
-                        <p class="exp-description">
+                        <h3><span class="emoji">🪑</span> <a href="https://www.selency.com/" target="_blank">Selency</a> <a href="https://www.selency.com/" target="_blank" class="exp-link">↗</a></h3>
+                        <p class="exp-role"><span data-i18n="exp.selency.role">Data Analyst · Internship</span> · Paris 🇫🇷</p>
+                        <p class="exp-description" data-i18n="exp.selency.desc">
                             Built automated reports & KPI dashboards for France's leading vintage marketplace. Thesis: AI model to automate shipper attribution.
                         </p>
                         <div class="exp-tags">
                             <span class="tag">python</span>
                             <span class="tag">sql</span>
                             <span class="tag">ai/ml</span>
+                            <span class="tag ref" data-i18n="exp.reference">📄 reference available</span>
                         </div>
                     </div>
                 </div>
@@ -640,9 +915,9 @@
                 <div class="exp-item fade-in">
                     <div class="exp-date">2019</div>
                     <div class="exp-content">
-                        <h3><span class="emoji">🦁</span> DataLion GmbH</h3>
-                        <p class="exp-role">Data Consultant · Internship · Munich</p>
-                        <p class="exp-description">
+                        <h3><span class="emoji">🦁</span> <a href="https://www.datalion.com/" target="_blank">DataLion GmbH</a> <a href="https://www.datalion.com/" target="_blank" class="exp-link">↗</a></h3>
+                        <p class="exp-role"><span data-i18n="exp.datalion.role">Data Consultant · Internship</span> · Munich 🇩🇪</p>
+                        <p class="exp-description" data-i18n="exp.datalion.desc">
                             Insights at a dashboarding startup. Led French market expansion — sales prep, investor pitches, partner support.
                         </p>
                         <div class="exp-tags">
@@ -656,9 +931,9 @@
                 <div class="exp-item fade-in">
                     <div class="exp-date">2018</div>
                     <div class="exp-content">
-                        <h3><span class="emoji">⛓️</span> Crédit Agricole CIB</h3>
-                        <p class="exp-role">Blockchain Consultant · Internship · Paris</p>
-                        <p class="exp-description">
+                        <h3><span class="emoji">⛓️</span> <a href="https://www.ca-cib.com/" target="_blank">Crédit Agricole CIB</a> <a href="https://www.ca-cib.com/" target="_blank" class="exp-link">↗</a></h3>
+                        <p class="exp-role"><span data-i18n="exp.cacib.role">Blockchain Consultant · Internship</span> · Paris 🇫🇷</p>
+                        <p class="exp-description" data-i18n="exp.cacib.desc">
                             My first blockchain gig! Animated bank's blockchain community, worked on SETL private blockchain, coordinated client meet-ups.
                         </p>
                         <div class="exp-tags">
@@ -674,13 +949,23 @@
 
     <section id="skills">
         <div class="container">
-            <h2 class="section-title"><span class="icon">🛠️</span> skills</h2>
+            <h2 class="section-title"><span class="icon">🛠️</span> <span data-i18n="nav.skills">skills</span></h2>
             <div class="skills-block fade-in">
                 <div class="skills-header">// tech_stack.config</div>
                 <div class="skill-line">
                     <span class="skill-branch">├──</span>
                     <span class="skill-key">📊 data:</span>
-                    <span class="skill-value">python, sql, r, nosql, bigquery</span>
+                    <span class="skill-value">python, sql, r, rust, nosql, bigquery</span>
+                </div>
+                <div class="skill-line">
+                    <span class="skill-branch">├──</span>
+                    <span class="skill-key">🤖 ai:</span>
+                    <span class="skill-value">claude, chatgpt, gemini, copilot, prompt_engineering</span>
+                </div>
+                <div class="skill-line">
+                    <span class="skill-branch">├──</span>
+                    <span class="skill-key">🧠 ml:</span>
+                    <span class="skill-value">scikit-learn, pytorch, tensorflow, xgboost</span>
                 </div>
                 <div class="skill-line">
                     <span class="skill-branch">├──</span>
@@ -703,18 +988,18 @@
 
     <section id="education">
         <div class="container">
-            <h2 class="section-title"><span class="icon">🎓</span> education</h2>
+            <h2 class="section-title"><span class="icon">🎓</span> <span data-i18n="nav.education">education</span></h2>
             <div class="edu-grid">
                 <div class="edu-item fade-in">
                     <p class="edu-year">2020 — 2021</p>
                     <p class="edu-degree">MSc Big Data & Business Analytics</p>
-                    <p class="edu-school">ESCP Business School · Paris & Berlin</p>
+                    <p class="edu-school">ESCP Business School · Paris 🇫🇷 & Berlin 🇩🇪</p>
                     <p class="edu-gpa">GPA 3.8/4</p>
                 </div>
                 <div class="edu-item fade-in">
                     <p class="edu-year">2016 — 2020</p>
                     <p class="edu-degree">Bachelor Business Administration</p>
-                    <p class="edu-school">EDHEC + NCU Taiwan · Nice & Taipei</p>
+                    <p class="edu-school">EDHEC + NCU Taiwan · Nice 🇫🇷 & Taipei 🇹🇼</p>
                     <p class="edu-gpa">GPA 3.6/4</p>
                 </div>
             </div>
@@ -723,23 +1008,23 @@
 
     <section id="highlights">
         <div class="container">
-            <h2 class="section-title"><span class="icon">✨</span> highlights</h2>
+            <h2 class="section-title"><span class="icon">✨</span> <span data-i18n="section.highlights">highlights</span></h2>
             <div class="highlights-grid">
                 <div class="highlight-item fade-in">
                     <div class="highlight-value">11</div>
-                    <p class="highlight-label">chess champ</p>
+                    <p class="highlight-label" data-i18n="highlights.chess">chess champ</p>
                 </div>
                 <div class="highlight-item fade-in">
                     <div class="highlight-value">15</div>
-                    <p class="highlight-label">first project (+200k€)</p>
+                    <p class="highlight-label" data-i18n="highlights.project">first project (+200k€)</p>
                 </div>
                 <div class="highlight-item fade-in">
                     <div class="highlight-value">17</div>
-                    <p class="highlight-label">first btc tx</p>
+                    <p class="highlight-label" data-i18n="highlights.btc">first btc tx</p>
                 </div>
                 <div class="highlight-item fade-in">
                     <div class="highlight-value">22</div>
-                    <p class="highlight-label">first conference</p>
+                    <p class="highlight-label" data-i18n="highlights.conference">first conference</p>
                 </div>
             </div>
         </div>
@@ -747,7 +1032,7 @@
 
     <section id="web3">
         <div class="container">
-            <h2 class="section-title"><span class="icon">🌐</span> web3 knowledge</h2>
+            <h2 class="section-title"><span class="icon">🌐</span> <span data-i18n="section.web3">web3 knowledge</span></h2>
             <div class="chains fade-in">
                 <span class="chain l1">ethereum</span>
                 <span class="chain l1">solana</span>
@@ -765,8 +1050,8 @@
 
     <footer>
         <div class="container">
-            <h3 class="footer-header">Let's connect 🤝</h3>
-            <p class="footer-sub">Open to data, analytics, and web3 opportunities!</p>
+            <h3 class="footer-header" data-i18n="footer.title">Let's connect 🤝</h3>
+            <p class="footer-sub" data-i18n="footer.subtitle">Open to data, analytics, and web3 opportunities!</p>
             
             <div class="contact-grid">
                 <a href="mailto:tristan@gatito.sh" class="contact-item">
@@ -797,7 +1082,229 @@
         </div>
     </footer>
 
+    <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">↑</button>
+
     <script>
+        // Translations
+        const translations = {
+            en: {
+                'nav.experience': 'experience',
+                'nav.skills': 'skills',
+                'nav.education': 'education',
+                'hero.badge': 'web3 native since 2015',
+                'hero.title': "Hey, I'm Tristan 👋",
+                'hero.intro': 'Data Analyst turning messy data into clear insights ✨ 5+ years in banking & consulting across Switzerland, France, and Germany. I believe DeFi is the future of finance 🚀',
+                'exp.indosuez.role': 'Data Analyst · Internal Audit',
+                'exp.indosuez.desc': 'Building ML models for fraud detection & KYC anomaly analysis. Designed dashboards used across Switzerland, Singapore, Hong Kong, and UAE.',
+                'exp.onepoint.role': 'Associate · Digital Transformation',
+                'exp.onepoint.desc': 'Led data strategy for major French banks. GeoIntelligence analysis to optimize branch networks — where to open, relocate, or close.',
+                'exp.selency.role': 'Data Analyst · Internship',
+                'exp.selency.desc': "Built automated reports & KPI dashboards for France's leading vintage marketplace. Thesis: AI model to automate shipper attribution.",
+                'exp.datalion.role': 'Data Consultant · Internship',
+                'exp.datalion.desc': 'Insights at a dashboarding startup. Led French market expansion — sales prep, investor pitches, partner support.',
+                'exp.cacib.role': 'Blockchain Consultant · Internship',
+                'exp.cacib.desc': "My first blockchain gig! Animated bank's blockchain community, worked on SETL private blockchain, coordinated client meet-ups.",
+                'exp.reference': '📄 reference available',
+                'section.highlights': 'highlights',
+                'section.web3': 'web3 knowledge',
+                'highlights.chess': 'chess champ',
+                'highlights.project': 'first project (+200k€)',
+                'highlights.btc': 'first btc tx',
+                'highlights.conference': 'first conference',
+                'footer.title': "Let's connect 🤝",
+                'footer.subtitle': 'Open to data, analytics, and web3 opportunities!'
+            },
+            fr: {
+                'nav.experience': 'parcours',
+                'nav.skills': 'compétences',
+                'nav.education': 'formation',
+                'hero.badge': 'dans le web3 depuis 2015',
+                'hero.title': "Salut, moi c'est Tristan 👋",
+                'hero.intro': "J'aide les entreprises à transformer leurs données en décisions concrètes ✨ +5 ans d'expérience en banque et conseil entre la Suisse, la France et l'Allemagne. Convaincu que la DeFi va révolutionner la finance 🚀",
+                'exp.indosuez.role': 'Data Analyst · Audit Interne',
+                'exp.indosuez.desc': "Modèles ML pour détecter les fraudes et anomalies KYC. J'ai conçu des dashboards déployés en Suisse, Singapour, Hong Kong et aux Émirats.",
+                'exp.onepoint.role': 'Consultant · Transformation Digitale',
+                'exp.onepoint.desc': "Stratégie data pour plusieurs grandes banques françaises. Analyses géospatiales pour optimiser le réseau d'agences — ouvertures, fermetures, relocalisations.",
+                'exp.selency.role': 'Data Analyst · Stage',
+                'exp.selency.desc': "Automatisation du reporting et dashboards KPI pour le leader français du vintage. Mémoire de fin d'études : IA pour l'attribution automatique des transporteurs.",
+                'exp.datalion.role': 'Consultant Data · Stage',
+                'exp.datalion.desc': "Au sein d'une startup de dashboarding. J'ai piloté l'expansion sur le marché français — prospection, pitchs investisseurs, support partenaires.",
+                'exp.cacib.role': 'Consultant Blockchain · Stage',
+                'exp.cacib.desc': "Ma première expérience blockchain ! Animation de la communauté interne, travail sur la blockchain privée SETL, organisation d'événements clients.",
+                'exp.reference': '📄 référence sur demande',
+                'section.highlights': 'moments clés',
+                'section.web3': 'écosystème web3',
+                'highlights.chess': 'champion d\'échecs',
+                'highlights.project': '1er projet (+200k€)',
+                'highlights.btc': '1ère transaction btc',
+                'highlights.conference': '1ère conférence',
+                'footer.title': 'On discute ? 🤝',
+                'footer.subtitle': 'Ouvert aux opportunités data, analytics et web3 !'
+            },
+            de: {
+                'nav.experience': 'werdegang',
+                'nav.skills': 'skills',
+                'nav.education': 'ausbildung',
+                'hero.badge': 'im web3 seit 2015',
+                'hero.title': 'Hey, ich bin Tristan 👋',
+                'hero.intro': 'Ich verwandle Rohdaten in klare Entscheidungsgrundlagen ✨ Über 5 Jahre Erfahrung im Banking und Consulting in der Schweiz, Frankreich und Deutschland. Überzeugt, dass DeFi die Finanzwelt verändern wird 🚀',
+                'exp.indosuez.role': 'Data Analyst · Revision',
+                'exp.indosuez.desc': 'ML-Modelle für Betrugserkennung und KYC-Anomalien. Dashboards im Einsatz in der Schweiz, Singapur, Hongkong und den VAE.',
+                'exp.onepoint.role': 'Berater · Digitale Transformation',
+                'exp.onepoint.desc': 'Data-Strategie für große französische Banken. Standortanalysen zur Optimierung des Filialnetzes — Eröffnungen, Schließungen, Verlagerungen.',
+                'exp.selency.role': 'Data Analyst · Praktikum',
+                'exp.selency.desc': 'Automatisiertes Reporting und KPI-Dashboards für Frankreichs führenden Vintage-Marktplatz. Thesis: KI für automatische Versandzuordnung.',
+                'exp.datalion.role': 'Data Consultant · Praktikum',
+                'exp.datalion.desc': 'Bei einem Dashboard-Startup. Verantwortlich für die Expansion nach Frankreich — Vertrieb, Investoren-Pitches, Partner-Support.',
+                'exp.cacib.role': 'Blockchain Consultant · Praktikum',
+                'exp.cacib.desc': 'Mein Einstieg in Blockchain! Community-Aufbau, Arbeit mit der SETL Private Blockchain, Organisation von Kundenevents.',
+                'exp.reference': '📄 Referenz auf Anfrage',
+                'section.highlights': 'meilensteine',
+                'section.web3': 'web3 expertise',
+                'highlights.chess': 'schachmeister',
+                'highlights.project': '1. projekt (+200k€)',
+                'highlights.btc': '1. btc transaktion',
+                'highlights.conference': '1. konferenz',
+                'footer.title': 'Lass uns sprechen 🤝',
+                'footer.subtitle': 'Offen für Chancen in Data, Analytics und Web3!'
+            },
+            es: {
+                'nav.experience': 'trayectoria',
+                'nav.skills': 'skills',
+                'nav.education': 'formación',
+                'hero.badge': 'en web3 desde 2015',
+                'hero.title': 'Hey, soy Tristan 👋',
+                'hero.intro': 'Transformo datos en decisiones claras ✨ +5 años en banca y consultoría entre Suiza, Francia y Alemania. Convencido de que DeFi cambiará las finanzas 🚀',
+                'exp.indosuez.role': 'Data Analyst · Auditoría Interna',
+                'exp.indosuez.desc': 'Modelos ML para detección de fraude y anomalías KYC. Dashboards en uso en Suiza, Singapur, Hong Kong y EAU.',
+                'exp.onepoint.role': 'Consultor · Transformación Digital',
+                'exp.onepoint.desc': 'Estrategia de datos para grandes bancos franceses. Análisis geoespacial para optimizar la red de sucursales — aperturas, cierres, reubicaciones.',
+                'exp.selency.role': 'Data Analyst · Prácticas',
+                'exp.selency.desc': 'Reporting automatizado y dashboards KPI para el marketplace vintage líder en Francia. Tesis: IA para asignación automática de transportistas.',
+                'exp.datalion.role': 'Consultor Data · Prácticas',
+                'exp.datalion.desc': 'En una startup de dashboards. Lideré la expansión al mercado francés — ventas, pitchs a inversores, soporte a partners.',
+                'exp.cacib.role': 'Consultor Blockchain · Prácticas',
+                'exp.cacib.desc': '¡Mi primera experiencia blockchain! Comunidad interna, trabajo con SETL blockchain privada, organización de eventos con clientes.',
+                'exp.reference': '📄 referencia disponible',
+                'section.highlights': 'hitos',
+                'section.web3': 'ecosistema web3',
+                'highlights.chess': 'campeón de ajedrez',
+                'highlights.project': '1er proyecto (+200k€)',
+                'highlights.btc': '1ª transacción btc',
+                'highlights.conference': '1ª conferencia',
+                'footer.title': '¿Hablamos? 🤝',
+                'footer.subtitle': '¡Abierto a oportunidades en data, analytics y web3!'
+            }
+        };
+
+        const langLabels = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES' };
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            
+            // Update dropdown button text
+            document.getElementById('langToggle').textContent = langLabels[lang];
+            
+            // Update active option
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Close dropdown
+            document.querySelector('.lang-dropdown').classList.remove('open');
+            
+            // Translate all elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Initialize language dropdown
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropdown = document.querySelector('.lang-dropdown');
+            const toggle = document.getElementById('langToggle');
+            
+            // Toggle dropdown
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('open');
+            });
+            
+            // Close on outside click
+            document.addEventListener('click', () => {
+                dropdown.classList.remove('open');
+            });
+            
+            // Language selection
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setLanguage(btn.dataset.lang);
+                });
+            });
+            
+            // Apply saved language
+            setLanguage(currentLang);
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            const root = document.documentElement;
+            const toggle = document.querySelector('.theme-toggle');
+            const isDark = root.classList.contains('dark') || 
+                          (!root.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            
+            if (isDark) {
+                root.classList.remove('dark');
+                root.classList.add('light');
+                toggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                root.classList.remove('light');
+                root.classList.add('dark');
+                toggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        (function() {
+            const saved = localStorage.getItem('theme');
+            const toggle = document.querySelector('.theme-toggle');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+                toggle.textContent = '☀️';
+            } else if (saved === 'light') {
+                document.documentElement.classList.add('light');
+                toggle.textContent = '🌙';
+            } else {
+                // Use system preference
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    toggle.textContent = '☀️';
+                } else {
+                    toggle.textContent = '🌙';
+                }
+            }
+        })();
+
+        // Typing animation
+        const typingText = document.querySelector('.typing-text');
+        const text = 'cat readme.md';
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                typingText.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        setTimeout(typeWriter, 500);
+
         // Copy wallet
         function copyWallet(address, el) {
             navigator.clipboard.writeText(address);
@@ -820,6 +1327,66 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Header scroll effect & back to top
+        const header = document.querySelector('header');
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Active section highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a:not(.cv-link)');
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+
+        sections.forEach(section => sectionObserver.observe(section));
+
+        // Animated counters for highlights
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.textContent);
+                    let current = 0;
+                    const increment = target / 30;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, 40);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.highlight-value').forEach(el => counterObserver.observe(el));
     </script>
 </body>
 </html>
