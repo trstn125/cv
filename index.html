@@ -347,39 +347,6 @@
             border-bottom: 1px dashed var(--border-dashed);
         }
 
-        .hero-layout {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-        }
-
-        .hero-text {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .hero-avatar {
-            width: 130px;
-            height: 130px;
-            flex-shrink: 0;
-            image-rendering: pixelated;
-            image-rendering: -moz-crisp-edges;
-            image-rendering: crisp-edges;
-            display: block;
-        }
-
-        @media (max-width: 640px) {
-            .hero-layout {
-                flex-direction: column-reverse;
-                align-items: flex-start;
-                gap: 16px;
-            }
-            .hero-avatar {
-                width: 120px;
-                height: 120px;
-            }
-        }
-
         .hero-badge {
             display: inline-flex;
             align-items: center;
@@ -904,21 +871,16 @@
             <div class="terminal-prompt">
                 <span class="green">tristan@gatito</span>:<span>~</span>$ <span class="typing-text"></span><span class="cursor">▊</span>
             </div>
-            <div class="hero-layout">
-                <div class="hero-text">
-                    <div class="hero-badge" data-i18n="hero.badge">web3 native since 2015</div>
-                    <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
-                    <p class="hero-intro" data-i18n="hero.intro">
-                        Data Analyst turning messy data into clear insights ✨ 5+ years in banking &amp; consulting across Switzerland, France, and Germany.
-                    </p>
-                    <div class="hero-links">
-                        <a href="#" class="hero-link" id="hero-email">✉️ <span id="hero-email-text">...</span></a>
-                        <a href="https://t.me/trstnclt" class="hero-link" target="_blank">💬 @trstnclt</a>
-                        <a href="https://www.linkedin.com/in/tristanclet/" class="hero-link" target="_blank">💼 linkedin</a>
-                        <a href="https://github.com/trstn125" class="hero-link" target="_blank">🐙 github</a>
-                    </div>
-                </div>
-                <img src="assets/avatar.png" alt="Tristan" class="hero-avatar">
+            <div class="hero-badge" data-i18n="hero.badge">web3 native since 2015</div>
+            <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
+            <p class="hero-intro" data-i18n="hero.intro">
+                Data Analyst turning messy data into clear insights ✨ 5+ years in banking &amp; consulting across Switzerland, France, and Germany.
+            </p>
+            <div class="hero-links">
+                <a href="#" class="hero-link" id="hero-email">✉️ <span id="hero-email-text">...</span></a>
+                <a href="https://t.me/trstnclt" class="hero-link" target="_blank">💬 @trstnclt</a>
+                <a href="https://www.linkedin.com/in/tristanclet/" class="hero-link" target="_blank">💼 linkedin</a>
+                <a href="https://github.com/trstn125" class="hero-link" target="_blank">🐙 github</a>
             </div>
         </div>
     </section>
