@@ -347,6 +347,16 @@
             border-bottom: 1px dashed var(--border-dashed);
         }
 
+        .hero-avatar {
+            width: 110px;
+            height: 110px;
+            margin-bottom: 20px;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            display: block;
+        }
+
         .hero-badge {
             display: inline-flex;
             align-items: center;
@@ -683,6 +693,63 @@
             color: var(--accent-blue);
         }
 
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-code);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--bg);
+        }
+
+        .project-body h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .project-body h3 .project-url {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .project-body p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
         /* Footer */
         footer {
             padding: 48px 0 40px;
@@ -793,6 +860,7 @@
                     <li><a href="#experience" data-i18n="nav.experience">experience</a></li>
                     <li><a href="#skills" data-i18n="nav.skills">skills</a></li>
                     <li><a href="#education" data-i18n="nav.education">education</a></li>
+                    <li><a href="#projects" data-i18n="nav.projects">projects</a></li>
                     <li class="lang-dropdown">
                         <button class="lang-current" id="langToggle">EN</button>
                         <div class="lang-menu">
@@ -813,6 +881,7 @@
             <div class="terminal-prompt">
                 <span class="green">tristan@gatito</span>:<span>~</span>$ <span class="typing-text"></span><span class="cursor">▊</span>
             </div>
+            <img src="assets/avatar.png" alt="Tristan" class="hero-avatar">
             <div class="hero-badge" data-i18n="hero.badge">web3 native since 2015</div>
             <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
             <p class="hero-intro" data-i18n="hero.intro">
@@ -1000,6 +1069,28 @@
         </div>
     </section>
 
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title"><span class="icon">🚀</span> <span data-i18n="section.projects">side projects</span></h2>
+            <div class="projects-grid">
+                <a href="https://countrol.app" target="_blank" rel="noopener" class="project-card fade-in">
+                    <img src="assets/countrol.png" alt="Countrol" class="project-logo">
+                    <div class="project-body">
+                        <h3>Countrol <span class="project-url">countrol.app</span></h3>
+                        <p data-i18n="projects.countrol">Habit & sobriety tracker for alcohol, smoking, and more — privacy-first, all data stays on device.</p>
+                    </div>
+                </a>
+                <a href="https://overmat.ch" target="_blank" rel="noopener" class="project-card fade-in">
+                    <img src="assets/overmat.png" alt="Overmatch" class="project-logo">
+                    <div class="project-body">
+                        <h3>Overmatch <span class="project-url">overmat.ch</span></h3>
+                        <p data-i18n="projects.overmat">A queer social space, built and hosted in Switzerland with privacy at its core.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section id="web3">
         <div class="container">
             <h2 class="section-title"><span class="icon">🌐</span> <span data-i18n="section.web3">web3 knowledge</span></h2>
@@ -1054,6 +1145,7 @@
                 'nav.experience': 'experience',
                 'nav.skills': 'skills',
                 'nav.education': 'education',
+                'nav.projects': 'projects',
                 'hero.badge': 'web3 native since 2015',
                 'hero.title': "Hey, I'm Tristan 👋",
                 'hero.intro': 'Data Analyst turning messy data into clear insights ✨ 5+ years in banking & consulting across Switzerland, France, and Germany.',
@@ -1070,6 +1162,9 @@
                 'exp.reference': '📄 reference available',
                 'section.highlights': 'highlights',
                 'section.web3': 'web3 knowledge',
+                'section.projects': 'side projects',
+                'projects.countrol': 'Habit & sobriety tracker for alcohol, smoking, and more — privacy-first, all data stays on device.',
+                'projects.overmat': 'A queer social space, built and hosted in Switzerland with privacy at its core.',
                 'highlights.chess': 'chess champ',
                 'highlights.project': 'first project (+200k€)',
                 'highlights.btc': 'first btc tx',
@@ -1081,6 +1176,7 @@
                 'nav.experience': 'parcours',
                 'nav.skills': 'compétences',
                 'nav.education': 'formation',
+                'nav.projects': 'projets',
                 'hero.badge': 'dans le web3 depuis 2015',
                 'hero.title': "Salut, moi c'est Tristan 👋",
                 'hero.intro': "J'aide les entreprises à transformer leurs données en décisions concrètes ✨ +5 ans d'expérience en banque et conseil entre la Suisse, la France et l'Allemagne.",
@@ -1097,6 +1193,9 @@
                 'exp.reference': '📄 référence sur demande',
                 'section.highlights': 'moments clés',
                 'section.web3': 'écosystème web3',
+                'section.projects': 'projets perso',
+                'projects.countrol': "Tracker d'habitudes & de sobriété (alcool, tabac, etc.) — tout reste sur ton téléphone, zéro compte, zéro serveur.",
+                'projects.overmat': 'Un espace social queer, conçu et hébergé en Suisse, axé sur la vie privée.',
                 'highlights.chess': "champion d'échecs",
                 'highlights.project': '1er projet (+200k€)',
                 'highlights.btc': '1ère transaction btc',
@@ -1108,6 +1207,7 @@
                 'nav.experience': 'werdegang',
                 'nav.skills': 'skills',
                 'nav.education': 'ausbildung',
+                'nav.projects': 'projekte',
                 'hero.badge': 'im web3 seit 2015',
                 'hero.title': 'Hey, ich bin Tristan 👋',
                 'hero.intro': 'Ich verwandle Rohdaten in klare Entscheidungsgrundlagen ✨ Über 5 Jahre Erfahrung im Banking und Consulting in der Schweiz, Frankreich und Deutschland.',
@@ -1124,6 +1224,9 @@
                 'exp.reference': '📄 Referenz auf Anfrage',
                 'section.highlights': 'meilensteine',
                 'section.web3': 'web3 expertise',
+                'section.projects': 'side projects',
+                'projects.countrol': 'Habit- & Sobriety-Tracker für Alkohol, Rauchen & mehr — alle Daten bleiben lokal, keine Konten, keine Server.',
+                'projects.overmat': 'Ein queerer Social Space, in der Schweiz gebaut und gehostet — mit Fokus auf Privatsphäre.',
                 'highlights.chess': 'schachmeister',
                 'highlights.project': '1. projekt (+200k€)',
                 'highlights.btc': '1. btc transaktion',
@@ -1135,6 +1238,7 @@
                 'nav.experience': 'trayectoria',
                 'nav.skills': 'skills',
                 'nav.education': 'formación',
+                'nav.projects': 'proyectos',
                 'hero.badge': 'en web3 desde 2015',
                 'hero.title': 'Hey, soy Tristan 👋',
                 'hero.intro': 'Transformo datos en decisiones claras ✨ +5 años en banca y consultoría entre Suiza, Francia y Alemania.',
@@ -1151,6 +1255,9 @@
                 'exp.reference': '📄 referencia disponible',
                 'section.highlights': 'hitos',
                 'section.web3': 'ecosistema web3',
+                'section.projects': 'proyectos personales',
+                'projects.countrol': 'Tracker de hábitos y sobriedad (alcohol, tabaco, etc.) — todo se queda en tu móvil, sin cuentas ni servidores.',
+                'projects.overmat': 'Un espacio social queer, creado y alojado en Suiza, con la privacidad como prioridad.',
                 'highlights.chess': 'campeón de ajedrez',
                 'highlights.project': '1er proyecto (+200k€)',
                 'highlights.btc': '1ª transacción btc',
