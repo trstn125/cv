@@ -347,14 +347,37 @@
             border-bottom: 1px dashed var(--border-dashed);
         }
 
+        .hero-layout {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 0;
+        }
+
         .hero-avatar {
-            width: 110px;
-            height: 110px;
-            margin-bottom: 20px;
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
             image-rendering: pixelated;
             image-rendering: -moz-crisp-edges;
             image-rendering: crisp-edges;
             display: block;
+        }
+
+        @media (max-width: 640px) {
+            .hero-layout {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .hero-avatar {
+                width: 120px;
+                height: 120px;
+            }
         }
 
         .hero-badge {
@@ -881,17 +904,21 @@
             <div class="terminal-prompt">
                 <span class="green">tristan@gatito</span>:<span>~</span>$ <span class="typing-text"></span><span class="cursor">▊</span>
             </div>
-            <img src="assets/avatar.png" alt="Tristan" class="hero-avatar">
-            <div class="hero-badge" data-i18n="hero.badge">web3 native since 2015</div>
-            <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
-            <p class="hero-intro" data-i18n="hero.intro">
-                Data Analyst turning messy data into clear insights ✨ 5+ years in banking &amp; consulting across Switzerland, France, and Germany.
-            </p>
-            <div class="hero-links">
-                <a href="#" class="hero-link" id="hero-email">✉️ <span id="hero-email-text">...</span></a>
-                <a href="https://t.me/trstnclt" class="hero-link" target="_blank">💬 @trstnclt</a>
-                <a href="https://www.linkedin.com/in/tristanclet/" class="hero-link" target="_blank">💼 linkedin</a>
-                <a href="https://github.com/trstn125" class="hero-link" target="_blank">🐙 github</a>
+            <div class="hero-layout">
+                <div class="hero-text">
+                    <div class="hero-badge" data-i18n="hero.badge">web3 native since 2015</div>
+                    <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
+                    <p class="hero-intro" data-i18n="hero.intro">
+                        Data Analyst turning messy data into clear insights ✨ 5+ years in banking &amp; consulting across Switzerland, France, and Germany.
+                    </p>
+                    <div class="hero-links">
+                        <a href="#" class="hero-link" id="hero-email">✉️ <span id="hero-email-text">...</span></a>
+                        <a href="https://t.me/trstnclt" class="hero-link" target="_blank">💬 @trstnclt</a>
+                        <a href="https://www.linkedin.com/in/tristanclet/" class="hero-link" target="_blank">💼 linkedin</a>
+                        <a href="https://github.com/trstn125" class="hero-link" target="_blank">🐙 github</a>
+                    </div>
+                </div>
+                <img src="assets/avatar.png" alt="Tristan" class="hero-avatar">
             </div>
         </div>
     </section>
@@ -986,6 +1013,28 @@
         </div>
     </section>
 
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title"><span class="icon">🚀</span> <span data-i18n="section.projects">side projects</span></h2>
+            <div class="projects-grid">
+                <a href="https://countrol.app" target="_blank" rel="noopener" class="project-card fade-in">
+                    <img src="assets/countrol.png" alt="Countrol" class="project-logo">
+                    <div class="project-body">
+                        <h3>Countrol <span class="project-url">countrol.app</span></h3>
+                        <p data-i18n="projects.countrol">Habit & sobriety tracker for alcohol, smoking, and more — privacy-first, all data stays on device.</p>
+                    </div>
+                </a>
+                <a href="https://overmat.ch" target="_blank" rel="noopener" class="project-card fade-in">
+                    <img src="assets/overmat.png" alt="Overmatch" class="project-logo">
+                    <div class="project-body">
+                        <h3>Overmatch <span class="project-url">overmat.ch</span></h3>
+                        <p data-i18n="projects.overmat">A queer social space, built and hosted in Switzerland with privacy at its core.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section id="skills">
         <div class="container">
             <h2 class="section-title"><span class="icon">🛠️</span> <span data-i18n="nav.skills">skills</span></h2>
@@ -1065,28 +1114,6 @@
                     <div class="highlight-value"><span class="counter" data-suffix="yo">22</span>yo<span class="highlight-year">2019</span></div>
                     <p class="highlight-label" data-i18n="highlights.conference">first conference</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title"><span class="icon">🚀</span> <span data-i18n="section.projects">side projects</span></h2>
-            <div class="projects-grid">
-                <a href="https://countrol.app" target="_blank" rel="noopener" class="project-card fade-in">
-                    <img src="assets/countrol.png" alt="Countrol" class="project-logo">
-                    <div class="project-body">
-                        <h3>Countrol <span class="project-url">countrol.app</span></h3>
-                        <p data-i18n="projects.countrol">Habit & sobriety tracker for alcohol, smoking, and more — privacy-first, all data stays on device.</p>
-                    </div>
-                </a>
-                <a href="https://overmat.ch" target="_blank" rel="noopener" class="project-card fade-in">
-                    <img src="assets/overmat.png" alt="Overmatch" class="project-logo">
-                    <div class="project-body">
-                        <h3>Overmatch <span class="project-url">overmat.ch</span></h3>
-                        <p data-i18n="projects.overmat">A queer social space, built and hosted in Switzerland with privacy at its core.</p>
-                    </div>
-                </a>
             </div>
         </div>
     </section>
