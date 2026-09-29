@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tristan@gatito.sh</title>
+    <title>Tristan CLET — tristanclet.com</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -465,7 +465,7 @@
     <header>
         <div class="container">
             <div>
-                <span class="prompt">tristan@gatito.sh</span>:<span class="text-muted">~</span>$ <span class="cursor">▊</span>
+                <span class="prompt">tristan@tristanclet</span>:<span class="text-muted">~</span>$ <span class="cursor">▊</span>
             </div>
             <nav>
                 <ul class="nav-links">
@@ -499,7 +499,7 @@
                     I turn messy data into clear insights. 5+ years building dashboards, ML models, and analytics systems in banking & consulting. Believer that DeFi will reshape finance. Currently based in Geneva 🇨🇭
                 </p>
                 <div class="hero-links">
-                    <a href="mailto:tristan@gatito.sh" class="hero-link">tristan@gatito.sh</a>
+                    <a href="#" class="hero-link js-email"><span class="js-email-text">...</span></a>
                     <a href="https://t.me/gatitonegro7" class="hero-link" target="_blank">@gatitonegro7</a>
                     <a href="https://linkedin.com/in/" class="hero-link" target="_blank">linkedin</a>
                 </div>
@@ -680,9 +680,9 @@
             <pre class="footer-ascii">/* -------- let's connect -------- */</pre>
             
             <div class="contact-grid">
-                <a href="mailto:tristan@gatito.sh" class="contact-item">
+                <a href="#" class="contact-item js-email">
                     <p class="contact-label">// email</p>
-                    <p>tristan@gatito.sh</p>
+                    <p class="js-email-text">...</p>
                 </a>
                 <a href="https://t.me/gatitonegro7" class="contact-item" target="_blank">
                     <p class="contact-label">// telegram</p>
@@ -692,9 +692,9 @@
                     <p class="contact-label">// linkedin</p>
                     <p>linkedin.com/in/tristan</p>
                 </a>
-                <a href="https://gatito.sh" class="contact-item">
+                <a href="https://tristanclet.com" class="contact-item">
                     <p class="contact-label">// website</p>
-                    <p>gatito.sh</p>
+                    <p>tristanclet.com</p>
                 </a>
             </div>
 
@@ -734,6 +734,14 @@
         // Typing effect for cursor
         const commands = ['cat readme.md', 'ls -la', './hire_me.sh', 'echo "hello world"'];
         let cmdIndex = 0;
+    </script>
+    <script>
+        // Email obfuscation — XOR-encoded, decoded at runtime so the address never appears in the HTML source
+        (function() {
+            const e = String.fromCharCode(...[55,59,51,54,26,46,40,51,41,46,59,52,57,54,63,46,116,57,53,55].map(c => c ^ 90));
+            document.querySelectorAll('.js-email').forEach(a => { a.href = 'mailto:' + e; });
+            document.querySelectorAll('.js-email-text').forEach(t => { t.textContent = e; });
+        })();
     </script>
 </body>
 </html>

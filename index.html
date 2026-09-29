@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tristan CLET — gatito.sh</title>
+    <title>Tristan CLET — tristanclet.com</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -844,7 +844,7 @@
         <div class="container">
             <div class="header-top">
                 <a href="#" class="logo">
-                    <span class="logo-text">gatito.sh</span>
+                    <span class="logo-text">tristanclet.com</span>
                 </a>
                 <ul class="nav-links">
                     <li><a href="#projects" data-i18n="nav.projects">projects</a></li>
@@ -869,14 +869,14 @@
     <section class="hero">
         <div class="container">
             <div class="terminal-prompt">
-                <span class="green">tristan@gatito</span>:<span>~</span>$ <span class="typing-text"></span><span class="cursor">▊</span>
+                <span class="green">tristan@tristanclet</span>:<span>~</span>$ <span class="typing-text"></span><span class="cursor">▊</span>
             </div>
             <h1 data-i18n="hero.title">Hey, I'm Tristan 👋</h1>
             <p class="hero-intro" data-i18n="hero.intro">
                 Data Analyst turning messy data into clear insights ✨ 5+ years in banking &amp; consulting across Switzerland, France, and Germany.
             </p>
             <div class="hero-links">
-                <a href="#" class="hero-link" id="hero-email">✉️ <span id="hero-email-text">...</span></a>
+                <a href="#" class="hero-link js-email" id="hero-email">✉️ <span class="js-email-text" id="hero-email-text">...</span></a>
                 <a href="https://t.me/trstnclt" class="hero-link" target="_blank">💬 @trstnclt</a>
                 <a href="https://www.linkedin.com/in/tristanclet/" class="hero-link" target="_blank">💼 linkedin</a>
                 <a href="https://github.com/trstn125" class="hero-link" target="_blank">🐙 github</a>
@@ -1090,9 +1090,9 @@
             <p class="footer-sub" data-i18n="footer.subtitle">Open to data, analytics, and web3 opportunities!</p>
             
             <div class="contact-grid">
-                <a href="#" class="contact-item" id="footer-email">
+                <a href="#" class="contact-item js-email" id="footer-email">
                     <p class="contact-label">// email</p>
-                    <p class="contact-value" id="footer-email-text">...</p>
+                    <p class="contact-value js-email-text" id="footer-email-text">...</p>
                 </a>
                 <a href="https://t.me/trstnclt" class="contact-item" target="_blank">
                     <p class="contact-label">// telegram</p>
@@ -1102,9 +1102,9 @@
                     <p class="contact-label">// linkedin</p>
                     <p class="contact-value">linkedin.com/in/tristanclet</p>
                 </a>
-                <a href="https://gatito.sh" class="contact-item">
+                <a href="https://tristanclet.com" class="contact-item">
                     <p class="contact-label">// website</p>
-                    <p class="contact-value">gatito.sh</p>
+                    <p class="contact-value">tristanclet.com</p>
                 </a>
             </div>
 
@@ -1403,18 +1403,11 @@
 
         document.querySelectorAll('.counter').forEach(counter => counterObserver.observe(counter));
 
-        // Email obfuscation — decoded at runtime, invisible to bots/scrapers
+        // Email obfuscation — XOR-encoded, decoded at runtime so the address never appears in the HTML source
         (function() {
-            const parts = ['tristan', '@', 'gatito', '.', 'sh'];
-            const email = parts.join('');
-            const heroEl = document.getElementById('hero-email');
-            const heroText = document.getElementById('hero-email-text');
-            const footerEl = document.getElementById('footer-email');
-            const footerText = document.getElementById('footer-email-text');
-            if (heroEl)    { heroEl.href = 'mailto:' + email; }
-            if (heroText)  { heroText.textContent = email; }
-            if (footerEl)  { footerEl.href = 'mailto:' + email; }
-            if (footerText){ footerText.textContent = email; }
+            const e = String.fromCharCode(...[55,59,51,54,26,46,40,51,41,46,59,52,57,54,63,46,116,57,53,55].map(c => c ^ 90));
+            document.querySelectorAll('.js-email').forEach(a => { a.href = 'mailto:' + e; });
+            document.querySelectorAll('.js-email-text').forEach(t => { t.textContent = e; });
         })();
     </script>
 </body>
